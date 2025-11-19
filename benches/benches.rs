@@ -1,7 +1,7 @@
 #![feature(test)]
 extern crate test;
 
-use lockfree::stack as lockfree;
+use lock_freedom::stack as lock_freedom;
 use std::sync::Arc;
 
 #[bench]
@@ -32,9 +32,9 @@ fn bench_push_pop_unlink(b: &mut test::Bencher) {
 }
 
 #[bench]
-fn bench_push_pop_lockfree(b: &mut test::Bencher) {
+fn bench_push_pop_lock_freedom(b: &mut test::Bencher) {
     b.iter(|| {
-        let list = Arc::new(lockfree::Stack::new());
+        let list = Arc::new(lock_freedom::Stack::new());
 
         let mut threads = vec![];
 
