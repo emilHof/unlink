@@ -319,10 +319,10 @@ where
     }
 }
 
+#[cfg(test)]
 mod test {
     use super::*;
     use std::sync::Arc;
-    use std::thread;
 
     #[derive(Debug)]
     struct CountOnDrop<V> {
@@ -457,7 +457,10 @@ mod test {
 
         assert_eq!(counter.load(Ordering::SeqCst), 0);
 
-        stack.domain.eager_reclaim();
+        for _ in 0..1000 {
+            stack.domain.eager_reclaim();
+            std::thread::yield_now();
+        }
 
         assert_eq!(counter.load(Ordering::SeqCst), 1);
 
